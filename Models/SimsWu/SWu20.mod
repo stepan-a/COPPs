@@ -1,3 +1,7 @@
+// Directory of the data files, relative to the working directory (default: the directory of this file).
+@#ifndef DATADIR
+@#define DATADIR = ""
+@#endif
 %% Sims and WU - Baseline
 %
 %  Evaluating Central Banks’ Tool Kit: Past, Present, and Future
@@ -61,7 +65,7 @@ lams = (thetas/(beta*(RFs - Rds)*(1-sigma + sigma*phis*thetas)) - 1)^(-1);
 
 
 @#ifdef LOAD_ESTIMATED_PARAMS
-load param_sw;
+load @{DATADIR}param_sw;
 set_param_value('alpha',alpha);
 set_param_value('beta',beta);
 set_param_value('delta0',delta0);
@@ -493,6 +497,6 @@ steady;
     robs 
     qeobs
     ;
-    calib_smoother(datafile='usmodel_data_fromSW07.csv');
+    calib_smoother(datafile='@{DATADIR}usmodel_data_fromSW07.csv');
 @#endif
 

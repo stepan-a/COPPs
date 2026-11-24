@@ -1,0 +1,25 @@
+// Figure 2 (Fig_2_PaperVersion.m) with the interface of the preprocessor: optimal commitment and
+// discretion in the basic New Keynesian model (Galí, 2015, chapter 3).
+
+@#define SMOOTHER
+@#define DATADIR = "../Models/GaliNK3/"
+@#include "../Models/GaliNK3/GaliNK3.mod"
+
+copps_instruments;
+    r er;
+end;
+
+optim_weights;
+    pinf 1;
+    og 0.1275/6;
+end;
+
+copps_simulate(name = Fig_2_a, planner_discount = beta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
+
+copps_simulate(name = Fig_2_b, planner_discount = beta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60,
+               policy = discretion);
+
+plot_copps(name = Fig_2_a, past_periods = 4, periods = 41) pinf_ann og r_ann;
+plot_copps(name = Fig_2_b, past_periods = 4, periods = 41) pinf_ann og r_ann;

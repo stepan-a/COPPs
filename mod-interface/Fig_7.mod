@@ -1,0 +1,36 @@
+// Figure 7 (Fig_7_PaperVersion.m): commitment with the ZLB, without and with bounds of 0.25 on the
+// deviations of the policy rate from the baseline.
+// With the interface of the preprocessor.
+
+@#define SMOOTHER
+@#define DATADIR = "../Models/GaliNK3_ZLB/"
+@#include "../Models/GaliNK3_ZLB/NK3ZLB.mod"
+
+copps_instruments;
+    r er;
+end;
+
+// Weight of the output gap: kappa/epsilon (model-local variables of NK3ZLB.mod).
+optim_weights;
+    pinf 1;
+    og (1-theta)*(1-betta*theta)/theta*(1-alppha)/(1-alppha+alppha*epsilon)*(siggma+(varphi+alppha)/(1-alppha))/epsilon;
+end;
+
+// Zero lower bound on the policy rate (in deviation from its steady state, which is 0).
+copps_constraints;
+    lower_bound r 0;
+end;
+
+copps_simulate(name = Fig_7_a, planner_discount = betta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
+
+copps_constraints;
+    max_deviation_below_baseline r 0.25;
+    max_deviation_above_baseline r 0.25;
+end;
+
+copps_simulate(name = Fig_7_b, planner_discount = betta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
+
+plot_copps(name = Fig_7_a);
+plot_copps(name = Fig_7_b);

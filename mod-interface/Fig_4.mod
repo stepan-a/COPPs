@@ -1,0 +1,31 @@
+// Figure 4 (Fig_4_PaperVersion.m): commitment and discretion with the ZLB.
+// With the interface of the preprocessor.
+
+@#define SMOOTHER
+@#define DATADIR = "../Models/GaliNK3_ZLB/"
+@#include "../Models/GaliNK3_ZLB/NK3ZLB.mod"
+
+copps_instruments;
+    r er;
+end;
+
+// Weight of the output gap: kappa/epsilon (model-local variables of NK3ZLB.mod).
+optim_weights;
+    pinf 1;
+    og (1-theta)*(1-betta*theta)/theta*(1-alppha)/(1-alppha+alppha*epsilon)*(siggma+(varphi+alppha)/(1-alppha))/epsilon;
+end;
+
+// Zero lower bound on the policy rate (in deviation from its steady state, which is 0).
+copps_constraints;
+    lower_bound r 0;
+end;
+
+copps_simulate(name = Fig_4_a, planner_discount = betta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
+
+copps_simulate(name = Fig_4_b, planner_discount = betta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60,
+               policy = discretion);
+
+plot_copps(name = Fig_4_a, past_periods = 4, periods = 16) pi_ann og r_ann;
+plot_copps(name = Fig_4_b, past_periods = 4, periods = 16) pi_ann og r_ann;

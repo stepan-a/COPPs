@@ -1,3 +1,7 @@
+// Directory of the data files, relative to the working directory (default: the directory of this file).
+@#ifndef DATADIR
+@#define DATADIR = ""
+@#endif
 // Oliver de Groot: March 2021
 // This is an adapted version Johannes Pfeifer's code.
 // The Markov process for the natural rate shock has been replaced with an AR(1) process
@@ -151,5 +155,5 @@ stoch_simul(irf=200,nograph,noprint);
 
 @#ifdef SMOOTHER
     varobs r pinf og r_nat;
-    calib_smoother(datafile='baseline.xlsx');
+    calib_smoother(datafile='@{DATADIR}baseline.xlsx');
 @#endif

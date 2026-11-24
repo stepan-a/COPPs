@@ -1,3 +1,7 @@
+// Directory of the data files, relative to the working directory (default: the directory of this file).
+@#ifndef DATADIR
+@#define DATADIR = ""
+@#endif
 // The basic New Keynesian model
 // Gali ch. 3
 // Oliver de Groot (July 2020)
@@ -83,5 +87,5 @@ stoch_simul(irf=200,nograph,noprint);
 
 @#ifdef SMOOTHER
     varobs r pinf og dr;
-    calib_smoother(datafile='baseline_costpush_per.xlsx');
+    calib_smoother(datafile='@{DATADIR}baseline_costpush_per.xlsx');
 @#endif

@@ -151,5 +151,10 @@ B. Folders
 
 2:	MiscReplication provides the mod-files that compute optimal policy via the Lagrangian approach.
 
+3:	mod-interface contains the replication files written with the interface of the Dynare preprocessor
+	(copps_instruments, copps_constraints, optim_weights, copps_simulate and plot_copps), one mod-file
+	per figure, including the model files of the Models folder. run_all.m runs them; ISSUES.md lists
+	the problems found with this interface.
+
 The individual projections, formerly in the IndividualProjections folder, are now computed directly in the replication scripts (each one is named after the former script, e.g. oo_.copps.Fig_2_a). 
 

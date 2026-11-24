@@ -1,3 +1,7 @@
+// Directory of the data files, relative to the working directory (default: the directory of this file).
+@#ifndef DATADIR
+@#define DATADIR = ""
+@#endif
 // Oliver de Groot: March 2021
 // This is an adapted version Johannes Pfeifer's code.
 //*************************************************************************
@@ -238,5 +242,5 @@ stoch_simul(order=1,irf=200,nograph,noprint);
 
 @#ifdef SMOOTHER
       varobs r pi_p pi_w y_gap;
-      calib_smoother(datafile='baseline.xlsx');
+      calib_smoother(datafile='@{DATADIR}baseline.xlsx');
 @#endif

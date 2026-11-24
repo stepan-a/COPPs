@@ -1,0 +1,24 @@
+// Figure 3 (Fig_3_PaperVersion.m): commitment and discretion, persistent cost-push shock, with the interface of the preprocessor.
+
+@#define SMOOTHER
+@#define DATADIR = "../Models/GaliNK3/"
+@#include "../Models/GaliNK3/GaliNK3_costpush_per.mod"
+
+copps_instruments;
+    r er;
+end;
+
+optim_weights;
+    pinf 1;
+    og 0.1275/6;
+end;
+
+copps_simulate(name = Fig_3_a, planner_discount = beta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
+
+copps_simulate(name = Fig_3_b, planner_discount = beta, past_periods = 50,
+               attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60,
+               policy = discretion);
+
+plot_copps(name = Fig_3_a, past_periods = 4, periods = 25) pinf_ann og r_ann;
+plot_copps(name = Fig_3_b, past_periods = 4, periods = 25) pinf_ann og r_ann;

@@ -1,3 +1,7 @@
+// Directory of the data files, relative to the working directory (default: the directory of this file).
+@#ifndef DATADIR
+@#define DATADIR = ""
+@#endif
 /*
  * This file provides replication files for 
  * Smets, Frank and Wouters, Rafael (2007): "Shocks and Frictions in US Business Cycles: A Bayesian
@@ -298,11 +302,11 @@ end;
     ;
 
     @#ifndef SteepFwd
-    calib_smoother(datafile='usmodel_data.csv',diffuse_filter);
+    calib_smoother(datafile='@{DATADIR}usmodel_data.csv',diffuse_filter);
     @#endif
 
     @#ifdef SteepFwd
-    calib_smoother(datafile='usmodel_data_SteepFwd.csv',diffuse_filter);
+    calib_smoother(datafile='@{DATADIR}usmodel_data_SteepFwd.csv',diffuse_filter);
     @#endif
 
 @#endif
