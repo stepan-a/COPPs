@@ -107,7 +107,7 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 - `commitment_horizon` is accepted with `policy = commitment` and ignored by `copps.simulate`; the
   preprocessor should reject it (with issue 1 fixed, the check is meaningful). Done with issue 1.
 - The `nograph` and `nodisplay` options of `copps_simulate` have no effect (`copps_simulate` does
-  not plot).
+  not plot). Removed (preprocessor 83573cde, Dynare a3f1b3a2c).
 - `optim_weights` cannot use the model-local variables (`#kappa` in NK3ZLB.mod): the weight of the
   output gap is written with the parameters (`Fig_4.mod` and the other NK3ZLB examples).
 - COPPs.md: `policy_horizon` must be at most `objective_periods` (the spec says greater).
