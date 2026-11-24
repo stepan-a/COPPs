@@ -70,12 +70,6 @@ The options of copps.solve are the parameters of the toolkit described in the ma
   alpha                       alpha
   N_planning                  n_planning
   beta1, beta2                beta1, beta2
-  Constraint                  constraint
-  RateMin                     rate_min
-  PolicyRateStSt              policy_rate_steady_state
-  RateDevMin, RateDevMax      rate_dev_min, rate_dev_max
-  QeMin, QeMax                qe_min, qe_max
-  QeDevMin, QeDevMax          qe_dev_min, qe_dev_max
   MaxIter, Update, Crit       max_iter, update, crit
   plotting                    plotting
 
@@ -85,16 +79,30 @@ PlotConstraints and Smoothing (not used) are removed. New options:
                               per bound: {instrument, kind, value; ...}, where kind is 'lower' or
                               'upper' (bounds on the level of the instrument, in deviation from its
                               steady state, in model units), 'dev_min' or 'dev_max' (maximum decrease
-                              or increase relative to the baseline). They replace the bounds given by
-                              the rate_* (first instrument) and qe_* (second instrument) options.
+                              or increase relative to the baseline). An instrument, or a kind of
+                              bound, that is not listed is not bounded.
   noprint                     Do not print anything.
+
+The bounds of the toolkit (Constraint, RateMin, PolicyRateStSt, RateDevMin, RateDevMax, QeMin,
+QeMax, QeDevMin, QeDevMax) are removed: they are given with option bounds. With the policy rate r
+(first instrument) and the QE instrument qe (second instrument), constraint='ON' and the options
+on the left are replaced by the rows of option bounds on the right (the steady state of the policy
+rate is annual, the bound is in model units, quarterly):
+
+  rate_min, policy_rate_steady_state   {'r', 'lower', (rate_min-policy_rate_steady_state)/4}
+  rate_dev_min, rate_dev_max           {'r', 'dev_min', rate_dev_min; 'r', 'dev_max', rate_dev_max}
+  qe_min, qe_max                       {'qe', 'lower', qe_min; 'qe', 'upper', qe_max}
+  qe_dev_min, qe_dev_max               {'qe', 'dev_min', qe_dev_min; 'qe', 'dev_max', qe_dev_max}
+
+With constraint='ON', the toolkit bounded the QE instrument by its default values qe_min=0 and
+qe_max=100: they must now be given explicitly (as in Figures 11 and 13).
 
 Any number of policy instruments can be used. The plotting options also accept NoDisplay (do not
 display the figures), FileName (save the figures) and GraphFormat (formats of the saved figures).
 
 ModelDirectory, ModelFilename and DynareOptions are not needed anymore: Dynare is run
 before calling copps.solve. The meaning and the default values of the options are
-unchanged, except for the absence of rate_min (see below).
+unchanged.
 
 Differences with the results of the toolkit (the state reproducing the toolkit is tagged
 copps-toolkit-results, in this repository and in Dynare):
@@ -105,8 +113,8 @@ copps-toolkit-results, in this repository and in Dynare):
     the bounds (e.g. the policy rate below the ELB in Figure 13b).
   - Under discretion, the bounds on the second instrument (QE) are built as those on the
     policy rate (the toolkit used the distances of the baseline to the bounds as levels).
-  - Without rate_min, there is no lower bound on the policy rate (the toolkit imposed that
-    the policy rate remains above its steady state).
+  - Without a lower bound, the policy rate is not bounded below (with constraint='ON' and
+    without rate_min, the toolkit imposed that the policy rate remains above its steady state).
 
 Among the projections of the paper, only Figure 13b changes significantly (the optimal loss
 falls from 38% to 25% of the baseline loss); the other changes are below 5e-6.
