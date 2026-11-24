@@ -37,6 +37,6 @@ end;
 copps_simulate(name = Fig_10_c, planner_discount = beta_ss, past_periods = 219,
                attention_dampening_alpha = 0.7, periods = 78);
 
-plot_copps(name = Fig_10_a);
-plot_copps(name = Fig_10_b);
-plot_copps(name = Fig_10_c);
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(name = (Fig_10_a, Fig_10_b, Fig_10_c), labels = ['SW07', 'SW07: no inattention', 'SW07: no weight on output gap'],
+           past_periods = 20, periods = 36) obs_pinf_4q ygap obs_r_ann qeobs;

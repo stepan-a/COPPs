@@ -29,6 +29,6 @@ copps_simulate(name = Fig_6_b, planner_discount = betta, past_periods = 50,
 copps_simulate(name = Fig_6_c, planner_discount = betta, past_periods = 50,
                attention_dampening_alpha = 0, objective_periods = 60, policy_horizon = 60);
 
-plot_copps(graph, name = Fig_6_a);
-plot_copps(graph, name = Fig_6_b);
-plot_copps(graph, name = Fig_6_c);
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(graph, name = (Fig_6_a, Fig_6_b, Fig_6_c), labels = ['\alpha=1', '\alpha=0.6', '\alpha=0'],
+           past_periods = 4, periods = 25) pi_ann og r_ann;

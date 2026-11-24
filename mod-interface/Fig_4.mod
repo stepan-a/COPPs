@@ -27,5 +27,6 @@ copps_simulate(name = Fig_4_b, planner_discount = betta, past_periods = 50,
                attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60,
                policy = discretion);
 
-plot_copps(graph, name = Fig_4_a, past_periods = 4, periods = 16) pi_ann og r_ann;
-plot_copps(graph, name = Fig_4_b, past_periods = 4, periods = 16) pi_ann og r_ann;
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(graph, name = (Fig_4_a, Fig_4_b), labels = ['Commitment', 'Discretion'],
+           past_periods = 4, periods = 16) pi_ann og r_ann;

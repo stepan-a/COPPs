@@ -5,7 +5,7 @@ interface of the preprocessor (`copps_instruments`, `copps_constraints`, `optim_
 `copps_simulate`, `plot_copps`). Each call to `copps.solve` of the scripts is translated literally:
 only the options given by the script are given to `copps_simulate`.
 
-Status (Dynare `copps` branch 285d9da47, preprocessor `copps-fixes` 7a2a8cae): all the mod files
+Status (Dynare `copps` branch 5e75f7467, preprocessor `copps-fixes` 422dda05): all the mod files
 run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13). Run
 `run_all.m` to reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
 
@@ -70,7 +70,17 @@ The toolkit gave the ELB in annual terms with the steady state of the policy rat
 (`rate_min`, `policy_rate_steady_state`). Proposal: also accept bounds in deviation from the steady
 state (e.g. `lower_bound_deviation`), or document clearly that bounds are in level, in model units.
 
-## 4. `plot_copps` cannot reproduce the figures of the paper (plot_copps, copps.plot)
+## 4. `plot_copps` cannot reproduce the figures of the paper (plot_copps, copps.plot) — partly fixed
+
+Fixed in preprocessor 422dda05 (`copps-fixes`) and Dynare 5e75f7467 (`copps`):
+`plot_copps(name = (a, b), labels = ['...', '...'])` plots several projections against their common
+baseline, with legend labels; all the examples use it, with the legends of the paper. Titles are
+the long names of the variables (`long_name` in the declarations). Still open: fixed y-limits per
+variable (automatic, or `copps.plot(projections, params)` in MATLAB), projections of different
+models (Figure 9), and the legend, placed by `'Location', 'Best'` in the last subplot, which can hide
+the lines when there are many projections (as with the MATLAB scripts).
+
+Original report:
 
 - One projection per figure: the figures of the paper compare the baseline with several
   projections (e.g. commitment and discretion in Figure 2). `copps.plot` can do it
@@ -111,6 +121,8 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 - `optim_weights` cannot use the model-local variables (`#kappa` in NK3ZLB.mod): the weight of the
   output gap is written with the parameters (`Fig_4.mod` and the other NK3ZLB examples).
 - COPPs.md: `policy_horizon` must be at most `objective_periods` (the spec says greater).
-- With the dates of the dataset, `plot_copps` uses them under MATLAB only (`datetime`).
+- With the dates of the dataset, `plot_copps` uses them under MATLAB only (`datetime`). They were
+  not used at all after `calib_smoother` (the dataset is local to `evaluate_smoother`): fixed in
+  Dynare 5e75f7467, the dataset is rebuilt with `makedataset`.
 - The QE bounds of the toolkit (`qe_min = 0`, `qe_max = 100`) are no longer implicit: they are given
   in `copps_constraints` (`Fig_11.mod`, `Fig_13.mod`).

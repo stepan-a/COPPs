@@ -52,5 +52,6 @@ end;
 copps_simulate(name = Fig_13_b, planner_discount = beta_ss, past_periods = 219,
                attention_dampening_alpha = 0.7, periods = 78, policy = discretion);
 
-plot_copps(name = Fig_13_a) obs_pinf_4q ygap obs_r_ann qeobs;
-plot_copps(name = Fig_13_b) obs_pinf_4q ygap obs_r_ann qeobs;
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(name = (Fig_13_a, Fig_13_b), labels = ['SWu20: rates only', 'SWu20: rates+qe'],
+           past_periods = 20, periods = 36) obs_pinf_4q ygap obs_r_ann qeobs;

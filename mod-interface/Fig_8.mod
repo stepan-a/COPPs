@@ -37,7 +37,6 @@ copps_simulate(name = Fig_8_c, planner_discount = betta, past_periods = 50,
 copps_simulate(name = Fig_8_d, planner_discount = betta, past_periods = 50,
                attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
 
-plot_copps(graph, name = Fig_8_a);
-plot_copps(graph, name = Fig_8_b);
-plot_copps(graph, name = Fig_8_c);
-plot_copps(graph, name = Fig_8_d);
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(graph, name = (Fig_8_a, Fig_8_b, Fig_8_c, Fig_8_d), labels = ['Discretion (D = 1)', 'D = 6', 'D = 10', 'Commitment'],
+           past_periods = 4, periods = 17) pi_ann og r_ann;

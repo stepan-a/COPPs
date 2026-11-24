@@ -20,4 +20,6 @@ end;
 copps_simulate(name = Fig_C2_a, planner_discount = betta, past_periods = 50,
                attention_dampening_alpha = 1, objective_periods = 60, policy_horizon = 60);
 
-plot_copps(graph, name = Fig_C2_a);
+// As in the figure of the paper: the projections against their common baseline.
+plot_copps(graph, name = Fig_C2_a, labels = ['Optimal policy projection'],
+           past_periods = 4, periods = 28) pi_p_ann y_gap r;
