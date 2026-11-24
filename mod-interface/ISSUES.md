@@ -87,12 +87,7 @@ range is empty and `ylim` fails: "Limits must be a 2-element vector of increasin
 
 Fix: widen an empty range (e.g. ±1, or ±10% of the level), as MATLAB's automatic limits do.
 
-## 6. Ranges of values in `copps_constraints` (preprocessor)
-
-`values 3:3:60;` is a syntax error: a vector of values must be put in a variable first
-(`qe_max_dev = 3:3:60;` in `Fig_11.mod` and `Fig_13.mod`).
-
-## 7. Smaller points
+## 6. Smaller points
 
 - `commitment_horizon` is accepted with `policy = commitment` and ignored by `copps.simulate`; the
   preprocessor should reject it (with issue 1 fixed, the check is meaningful).
