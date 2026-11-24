@@ -29,6 +29,6 @@ copps_simulate(name = Fig_6_b, planner_discount = betta, past_periods = 50,
 copps_simulate(name = Fig_6_c, planner_discount = betta, past_periods = 50,
                attention_dampening_alpha = 0, objective_periods = 60, policy_horizon = 60);
 
-plot_copps(name = Fig_6_a);
-plot_copps(name = Fig_6_b);
-plot_copps(name = Fig_6_c);
+plot_copps(graph, name = Fig_6_a);
+plot_copps(graph, name = Fig_6_b);
+plot_copps(graph, name = Fig_6_c);

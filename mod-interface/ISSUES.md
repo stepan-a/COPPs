@@ -5,11 +5,19 @@ interface of the preprocessor (`copps_instruments`, `copps_constraints`, `optim_
 `copps_simulate`, `plot_copps`). Each call to `copps.solve` of the scripts is translated literally:
 only the options given by the script are given to `copps_simulate`.
 
-Status (Dynare `copps` branch 78073cd87, preprocessor `copps-fixes` 7b8a9762): all the mod files
-run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13), except
-Fig_8_d (issue 1). Run `run_all.m` to reproduce.
+Status (Dynare `copps` branch 285d9da47, preprocessor `copps-fixes` 7a2a8cae): all the mod files
+run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13). Run
+`run_all.m` to reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
 
-## 1. Options persist from one command to the next (preprocessor)
+## 1. Options persist from one command to the next (preprocessor) — fixed
+
+Fixed in preprocessor 7a2a8cae (`copps-fixes`) and Dynare 285d9da47 (`copps`): as for
+`identification` or `method_of_moments`, each command writes its options into a local structure
+(`options_copps_`, `options_plot_copps_`), recreated at each call, and the options that are not given
+take their default values. `commitment_horizon` is rejected unless `policy = discretion`.
+`plot_copps` accepts `nograph` (or `graph`), `nodisplay` and `graph_format`, which override the
+global options; when nothing is plotted because of `options_.nograph`, a message says so. The New
+Keynesian examples use `plot_copps(graph, ...)`. Fig_8_d now matches the MATLAB script.
 
 The options of `copps_simulate` and `plot_copps` are written into `options_.copps`, which is not
 reset between commands: an option given to one command applies to the following ones.
@@ -66,8 +74,8 @@ state (e.g. `lower_bound_deviation`), or document clearly that bounds are in lev
 
 - One projection per figure: the figures of the paper compare the baseline with several
   projections (e.g. commitment and discretion in Figure 2). `copps.plot` can do it
-  (`params.plotting.Data`), but `plot_copps` has no syntax for it; the only way is to set
-  `options_.copps.plot.Data` in a `verbatim` block.
+  (`params.plotting.Data`), but `plot_copps` has no syntax for it; the only way is to call
+  `copps.plot(projections, params)` in a `verbatim` block.
 - No y-limits nor titles per variable (`VarsToPlot` columns 2 and 3), no legend labels.
 - Projections of different models (Figure 9: with and without a flat Phillips curve) are in two
   mod files (`Fig_9_a.mod`, `Fig_9_b.mod`) and cannot be compared in one figure.
@@ -97,7 +105,7 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 ## 7. Smaller points
 
 - `commitment_horizon` is accepted with `policy = commitment` and ignored by `copps.simulate`; the
-  preprocessor should reject it (with issue 1 fixed, the check is meaningful).
+  preprocessor should reject it (with issue 1 fixed, the check is meaningful). Done with issue 1.
 - The `nograph` and `nodisplay` options of `copps_simulate` have no effect (`copps_simulate` does
   not plot).
 - `optim_weights` cannot use the model-local variables (`#kappa` in NK3ZLB.mod): the weight of the
