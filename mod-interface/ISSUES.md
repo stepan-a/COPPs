@@ -75,7 +75,10 @@ state (e.g. `lower_bound_deviation`), or document clearly that bounds are in lev
 Proposal: `plot_copps(name = (Fig_2_a, Fig_2_b))`-like syntax for several projections, with
 labels; options or a block for the limits and titles of the variables.
 
-## 5. `copps.plot` fails on a constant variable (copps.plot, bug)
+## 5. `copps.plot` fails on a constant variable (copps.plot, bug) — fixed
+
+Fixed in Dynare e3e73e1e2 (branch `copps`): an empty range is widened by 1 on each side.
+
 
 Without y-limits, `copps.plot` uses the range of the plotted lines; for a constant variable the
 range is empty and `ylim` fails: "Limits must be a 2-element vector of increasing numeric values".
