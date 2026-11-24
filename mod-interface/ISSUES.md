@@ -77,8 +77,8 @@ Fixed in preprocessor 422dda05 (`copps-fixes`) and Dynare 5e75f7467 (`copps`):
 baseline, with legend labels; all the examples use it, with the legends of the paper. Titles are
 the long names of the variables (`long_name` in the declarations). Still open: fixed y-limits per
 variable (automatic, or `copps.plot(projections, params)` in MATLAB), projections of different
-models (Figure 9), and the legend, placed by `'Location', 'Best'` in the last subplot, which can hide
-the lines when there are many projections (as with the MATLAB scripts).
+models (Figure 9). The legend, placed by `'Location', 'Best'` in the last subplot, hid the lines
+when there were many projections: fixed in Dynare 4a123b410, it is in a free slot of the grid.
 
 Original report:
 
