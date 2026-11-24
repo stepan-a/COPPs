@@ -8,8 +8,16 @@
 @#define DATADIR = "../Models/SW07/"
 @#include "../Models/SW07/Smets_Wouters_2007_GB09.mod"
 
+// Policy instrument: the observed policy rate in annual terms, obs_r_ann, with the monetary policy
+// shock em. The policy rate of the model, r, is in quarterly terms and in deviation from its steady
+// state, and obs_r_ann = 4*(r + conster) (measurement equation). Since obs_r_ann is a static affine
+// function of r, choosing it as instrument gives the same projection as choosing r, but the bounds
+// are then given in the units of obs_r_ann (annual, in level): the effective lower bound of 0.1% is
+// simply lower_bound obs_r_ann 0.1 (with r as instrument, it would be (0.1-ss_r_ann)/4, where
+// ss_r_ann = 4*conster is the steady state of obs_r_ann). The steady state of the instrument is
+// subtracted by copps_simulate.
 copps_instruments;
-    r em;
+    obs_r_ann em;
 end;
 
 optim_weights;
@@ -18,9 +26,9 @@ optim_weights;
     dr 4;
 end;
 
-// Effective lower bound of 0.1% (annual) on the policy rate (r is in deviation from its steady state).
+// Effective lower bound of 0.1% on the policy rate (annual terms).
 copps_constraints;
-    lower_bound r (0.1-ss_r_ann)/4;
+    lower_bound obs_r_ann 0.1;
 end;
 
 copps_simulate(name = Fig_D2, planner_discount = beta_ss, past_periods = 219, // 2009 March

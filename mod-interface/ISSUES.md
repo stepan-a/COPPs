@@ -6,8 +6,9 @@ interface of the preprocessor (`copps_instruments`, `copps_constraints`, `optim_
 only the options given by the script are given to `copps_simulate`.
 
 Status (Dynare `copps` branch 78024a5ea, preprocessor `copps-fixes` d63ff5be): all the mod files
-run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13). Run
-`run_all.m` to reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
+run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13, 3e-7 for
+the examples with the observed policy rate as instrument, see issue 3). Run `run_all.m` to
+reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
 
 ## 1. Options persist from one command to the next (preprocessor) — fixed
 
@@ -62,7 +63,18 @@ Proposed fix: a new block replaces the previous one (as `optim_weights`), or the
 option to reset (e.g. `copps_constraints(overwrite);`), or named sets of instruments and
 constraints selected by an option of `copps_simulate`.
 
-## 3. Bounds in level need the steady state of the instrument (spec)
+## 3. Bounds in level need the steady state of the instrument (spec) — cancelled
+
+Not an issue. The steady state of the instrument is subtracted by `copps_simulate`: the user only
+has to express the bound in terms of the instrument, through the measurement equations (in SWu20,
+`obs_r_ann = 4*(r + robss)`, hence `lower_bound r 0.1/4-robss`; the statement below that this relies
+on the steady state of `r` was wrong). Better, the variable on which the bound is naturally stated
+can be chosen as instrument, when it is a static affine function of the policy rate: with
+`obs_r_ann` as instrument, the ELB is `lower_bound obs_r_ann 0.1`, and the projection is the same as
+with `r` (`Fig_10.mod`, `Fig_11.mod`, `Fig_13.mod` and `Fig_D2.mod` now do so, with explanations in
+comments). This also avoids the model-local variable `conster` of SW07. To document in the manual.
+
+Original report:
 
 `lower_bound` and `upper_bound` are bounds on the level of the instrument, from which
 `copps.simulate` subtracts the steady state. The user must therefore know the steady state of the
