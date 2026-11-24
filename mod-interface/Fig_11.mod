@@ -1,6 +1,5 @@
 // Figure 11 (Fig_11_PaperVersion.m): Sims-Wu model with the ELB: policy rate only (a), QE only
 // (b, policy rate kept at its baseline), policy rate and QE (c).
-// The projections are computed in the order a, c, b: instruments and constraints can only be added.
 // With the interface of the preprocessor.
 
 @#define SMOOTHER
@@ -34,7 +33,10 @@ end;
 
 qe_max_dev = 3:3:60;
 
+// QE only: the policy rate is kept at its baseline.
 copps_constraints;
+    max_deviation_below_baseline r 0;
+    max_deviation_above_baseline r 0;
     lower_bound qeobs 0;
     upper_bound qeobs 100;
     max_deviation_above_baseline qeobs;
@@ -50,16 +52,21 @@ optim_weights;
     dbcb 4.58;
 end;
 
-copps_simulate(name = Fig_11_c, planner_discount = beta_ss, past_periods = 219,
+copps_simulate(name = Fig_11_b, planner_discount = beta_ss, past_periods = 219,
                attention_dampening_alpha = 0.7, periods = 78);
 
-// Policy rate kept at its baseline.
-copps_constraints;
-    max_deviation_below_baseline r 0;
-    max_deviation_above_baseline r 0;
+// Policy rate and QE: the constraints replace the previous ones (the policy rate is no longer kept
+// at its baseline).
+copps_constraints(overwrite);
+    lower_bound r 0.1/4-robss;
+    lower_bound qeobs 0;
+    upper_bound qeobs 100;
+    max_deviation_above_baseline qeobs;
+    periods 1:20;
+    values qe_max_dev;
 end;
 
-copps_simulate(name = Fig_11_b, planner_discount = beta_ss, past_periods = 219,
+copps_simulate(name = Fig_11_c, planner_discount = beta_ss, past_periods = 219,
                attention_dampening_alpha = 0.7, periods = 78);
 
 // As in the figure of the paper: the projections against their common baseline.

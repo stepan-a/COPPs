@@ -5,7 +5,7 @@ interface of the preprocessor (`copps_instruments`, `copps_constraints`, `optim_
 `copps_simulate`, `plot_copps`). Each call to `copps.solve` of the scripts is translated literally:
 only the options given by the script are given to `copps_simulate`.
 
-Status (Dynare `copps` branch 5e75f7467, preprocessor `copps-fixes` 422dda05): all the mod files
+Status (Dynare `copps` branch 78024a5ea, preprocessor `copps-fixes` d63ff5be): all the mod files
 run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13). Run
 `run_all.m` to reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
 
@@ -36,7 +36,14 @@ other Dynare commands with local options, e.g. a copy of `options_.copps` made i
 code). `plot_copps` should have its own `nograph` (or ignore the one set by `stoch_simul`), or at
 least warn when nothing is plotted.
 
-## 2. Instruments and constraints can only be added (preprocessor)
+## 2. Instruments and constraints can only be added (preprocessor) — fixed
+
+Fixed in preprocessor d63ff5be (`copps-fixes`) and Dynare 78024a5ea (`copps`): as for the `shocks` or
+`estimated_params` blocks, the blocks are cumulative, and `copps_instruments(overwrite)` or
+`copps_constraints(overwrite)` replaces all the previous blocks (an empty block with `overwrite`
+removes them). `Fig_11.mod` now computes the projections in the order of the script (a, b, c).
+
+Original report:
 
 Each `copps_instruments` and `copps_constraints` block appends to `M_.copps.instruments` and
 `M_.copps.constraints`; an instrument cannot be declared twice. There is no way to remove an
