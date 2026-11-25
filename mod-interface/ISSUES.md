@@ -144,6 +144,7 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 - COPPs.md: `policy_horizon` must be at most `objective_periods` (the spec says greater).
 - With the dates of the dataset, `plot_copps` uses them under MATLAB only (`datetime`). They were
   not used at all after `calib_smoother` (the dataset is local to `evaluate_smoother`): fixed in
-  Dynare 5e75f7467, the dataset is rebuilt with `makedataset`.
+  Dynare 5e75f7467, the dataset is rebuilt with `makedataset`. Under Octave too since Dynare
+  096d9730d: the horizontal axis is numeric, labelled with Dynare `dates` instead of `datetime`.
 - The QE bounds of the toolkit (`qe_min = 0`, `qe_max = 100`) are no longer implicit: they are given
   in `copps_constraints` (`Fig_11.mod`, `Fig_13.mod`).
