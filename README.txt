@@ -116,8 +116,14 @@ copps-toolkit-results, in this repository and in Dynare):
   - Without a lower bound, the policy rate is not bounded below (with constraint='ON' and
     without rate_min, the toolkit imposed that the policy rate remains above its steady state).
 
+  - The quadratic problems are solved with tight tolerances (1e-14, quadprog's defaults gave
+    an accuracy of about 1e-5 only, amplified by the fixed point under discretion).
+
 Among the projections of the paper, only Figure 13b changes significantly (the optimal loss
-falls from 38% to 25% of the baseline loss); the other changes are below 5e-6.
+falls from 38% to 25% of the baseline loss). With the tight tolerances, the discretionary
+projection with the ZLB of the Galí model (Figures 4b, 6d and 8a) changes by 3.4e-4 (the loss
+from 0.229560 to 0.229552), the QE path of Figures 11c and 13b by 1e-4; the other changes are
+below 5e-5.
 
 Run_COPPs.m and Figure 11b now use the forecast horizon of 78 periods that they set (the
 toolkit ignored it because of misspelt structure names, and used 100 periods); the first 78
