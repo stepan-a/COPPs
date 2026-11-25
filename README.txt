@@ -118,12 +118,20 @@ copps-toolkit-results, in this repository and in Dynare):
 
   - The quadratic problems are solved with tight tolerances (1e-14, quadprog's defaults gave
     an accuracy of about 1e-5 only, amplified by the fixed point under discretion).
+  - Under discretion, the default convergence criterion (crit) is 1e-6 instead of 1e-3. The
+    fixed point converges slowly, and stopping at 1e-3 left errors much larger than the
+    criterion: up to 1e-3 on the paths of the Galí model and 1e-2 in Figure 13a, and the QE
+    instrument of Figure 13b violated its lower bound by 1.3e-4. Computing time is multiplied
+    by 1.3 to 3 (Figure 13: from 2.5 to 7 minutes). Without bounds, the equilibrium under
+    discretion is now computed directly (it is the solution of a linear system), without
+    iterating, so crit is not used.
 
 Among the projections of the paper, only Figure 13b changes significantly (the optimal loss
-falls from 38% to 25% of the baseline loss). With the tight tolerances, the discretionary
-projection with the ZLB of the Galí model (Figures 4b, 6d and 8a) changes by 3.4e-4 (the loss
-from 0.229560 to 0.229552), the QE path of Figures 11c and 13b by 1e-4; the other changes are
-below 5e-5.
+falls from 38% to 25% of the baseline loss). The other discretionary projections change by
+1e-4 (Figures 2b, 4b, 6d, 8a to 8c; the loss of Figures 4b, 6d and 8a from 0.229553 to
+0.229530), 1e-3 (Figures 6e and 6f) and 1e-2 (Figure 13a, the loss from 0.977763 to 0.977605),
+Figures 3b and C1b by less than 2e-5; these changes come mostly from the convergence criterion.
+The projections under commitment change by less than 2e-6 (relative differences of the paths).
 
 Run_COPPs.m and Figure 11b now use the forecast horizon of 78 periods that they set (the
 toolkit ignored it because of misspelt structure names, and used 100 periods); the first 78

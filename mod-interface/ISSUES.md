@@ -5,14 +5,15 @@ interface of the preprocessor (`copps_instruments`, `copps_constraints`, `optim_
 `copps_simulate`, `plot_copps`). Each call to `copps.solve` of the scripts is translated literally:
 only the options given by the script are given to `copps_simulate`.
 
-Status (Dynare `copps` branch 78024a5ea, preprocessor `copps-fixes` d63ff5be): all the mod files
-run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13, 3e-7 for
-the examples with the observed policy rate as instrument, see issue 3). Run `run_all.m` to
-reproduce. (With Dynare 78073cd87, Fig_8_d differed, see issue 1.)
+Status (Dynare `copps` branch a4939b95c, preprocessor `copps-fixes` 89ecf802): all the mod files
+run. The 38 projections are those of the MATLAB scripts (relative difference below 3e-13, also
+for the examples with the observed policy rate as instrument, see issue 3, which differed by 3e-7
+with the default tolerances of quadprog and the former default `tolx` of 1e-3). Run `run_all.m`
+to reproduce. (With Dynare a72275ca4, Fig_8_d differed, see issue 1.)
 
 ## 1. Options persist from one command to the next (preprocessor) — fixed
 
-Fixed in preprocessor 7a2a8cae (`copps-fixes`) and Dynare 285d9da47 (`copps`): as for
+Fixed in preprocessor a6ca1cf8 (`copps-fixes`) and Dynare e4172d18c (`copps`): as for
 `identification` or `method_of_moments`, each command writes its options into a local structure
 (`options_copps_`, `options_plot_copps_`), recreated at each call, and the options that are not given
 take their default values. `commitment_horizon` is rejected unless `policy = discretion`.
@@ -39,7 +40,7 @@ least warn when nothing is plotted.
 
 ## 2. Instruments and constraints can only be added (preprocessor) — fixed
 
-Fixed in preprocessor d63ff5be (`copps-fixes`) and Dynare 78024a5ea (`copps`): as for the `shocks` or
+Fixed in preprocessor 89ecf802 (`copps-fixes`) and Dynare d6e75f2b0 (`copps`): as for the `shocks` or
 `estimated_params` blocks, the blocks are cumulative, and `copps_instruments(overwrite)` or
 `copps_constraints(overwrite)` replaces all the previous blocks (an empty block with `overwrite`
 removes them). `Fig_11.mod` now computes the projections in the order of the script (a, b, c).
@@ -91,13 +92,13 @@ state (e.g. `lower_bound_deviation`), or document clearly that bounds are in lev
 
 ## 4. `plot_copps` cannot reproduce the figures of the paper (plot_copps, copps.plot) — partly fixed
 
-Fixed in preprocessor 422dda05 (`copps-fixes`) and Dynare 5e75f7467 (`copps`):
+Fixed in preprocessor ddf4caf4 (`copps-fixes`) and Dynare 06cdf6b9c (`copps`):
 `plot_copps(name = (a, b), labels = ['...', '...'])` plots several projections against their common
 baseline, with legend labels; all the examples use it, with the legends of the paper. Titles are
 the long names of the variables (`long_name` in the declarations). Still open: fixed y-limits per
 variable (automatic, or `copps.plot(projections, params)` in MATLAB), projections of different
 models (Figure 9). The legend, placed by `'Location', 'Best'` in the last subplot, hid the lines
-when there were many projections: fixed in Dynare 4a123b410, it is in a free slot of the grid.
+when there were many projections: fixed in Dynare ce5deedb6, it is in a free slot of the grid.
 
 Original report:
 
@@ -114,7 +115,7 @@ labels; options or a block for the limits and titles of the variables.
 
 ## 5. `copps.plot` fails on a constant variable (copps.plot, bug) — fixed
 
-Fixed in Dynare e3e73e1e2 (branch `copps`): an empty range is widened by 1 on each side.
+Fixed in Dynare 845ee859e (branch `copps`): an empty range is widened by 1 on each side.
 
 Without y-limits, `copps.plot` uses the range of the plotted lines; for a constant variable the
 range is empty and `ylim` fails: "Limits must be a 2-element vector of increasing numeric values".
@@ -136,7 +137,7 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 - `commitment_horizon` is accepted with `policy = commitment` and ignored by `copps.simulate`; the
   preprocessor should reject it (with issue 1 fixed, the check is meaningful). Done with issue 1.
 - The `nograph` and `nodisplay` options of `copps_simulate` have no effect (`copps_simulate` does
-  not plot). Removed (preprocessor 83573cde, Dynare a3f1b3a2c).
+  not plot). Removed (preprocessor e54fffb5, Dynare e4172d18c).
 - `optim_weights` cannot use the model-local variables (`#kappa` in NK3ZLB.mod): the weight of the
   output gap is written with the parameters (`Fig_4.mod` and the other NK3ZLB examples).
   Cancelled: not specific to COPPs, model-local variables are scoped to the `model` block in all
@@ -144,7 +145,7 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
 - COPPs.md: `policy_horizon` must be at most `objective_periods` (the spec says greater).
 - With the dates of the dataset, `plot_copps` uses them under MATLAB only (`datetime`). They were
   not used at all after `calib_smoother` (the dataset is local to `evaluate_smoother`): fixed in
-  Dynare 5e75f7467, the dataset is rebuilt with `makedataset`. Under Octave too since Dynare
-  096d9730d: the horizontal axis is numeric, labelled with Dynare `dates` instead of `datetime`.
+  Dynare 06cdf6b9c, the dataset is rebuilt with `makedataset`. Under Octave too since Dynare
+  6c64433e8: the horizontal axis is numeric, labelled with Dynare `dates` instead of `datetime`.
 - The QE bounds of the toolkit (`qe_min = 0`, `qe_max = 100`) are no longer implicit: they are given
   in `copps_constraints` (`Fig_11.mod`, `Fig_13.mod`).
