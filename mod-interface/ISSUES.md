@@ -139,6 +139,8 @@ with `xx` defined before, see the manual), and `copps_constraints` behaves the s
   not plot). Removed (preprocessor 83573cde, Dynare a3f1b3a2c).
 - `optim_weights` cannot use the model-local variables (`#kappa` in NK3ZLB.mod): the weight of the
   output gap is written with the parameters (`Fig_4.mod` and the other NK3ZLB examples).
+  Cancelled: not specific to COPPs, model-local variables are scoped to the `model` block in all
+  of Dynare (the preprocessor rejects them in any expression outside the model).
 - COPPs.md: `policy_horizon` must be at most `objective_periods` (the spec says greater).
 - With the dates of the dataset, `plot_copps` uses them under MATLAB only (`datetime`). They were
   not used at all after `calib_smoother` (the dataset is local to `evaluate_smoother`): fixed in
